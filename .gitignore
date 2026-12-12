@@ -26,3 +26,11 @@ coverage/
 .idea/
 .DS_Store
 Thumbs.db
+
+
+figma-design/
+figma-mobile/
+approved-mobile-designs/
+.agents/
+RESPONSIVE_DESIGN_TRACKER.md
+user_only.txt

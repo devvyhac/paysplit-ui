@@ -1,3 +1,4 @@
+import { MotionConfig } from 'framer-motion';
 import { isCancel } from 'axios';
 import React, { useState, useEffect } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
@@ -94,7 +95,7 @@ const AppShell: React.FC = () => {
   const isAdmin = state.user.role === 'admin';
 
   return (
-    <div className="min-h-screen bg-[#FBFDFF]">
+    <div className="min-h-screen bg-[#FBFDFF] pb-20 sm:pb-0">
       <TopNavbar onOpenAccountDetails={openAccountDetails} />
       <Routes>
         <Route path="/auth" element={<Navigate to="/dashboard" replace />} />
@@ -132,23 +133,24 @@ const AppShell: React.FC = () => {
         <Route path="*" element={<Navigate to="/dashboard" replace />} />
       </Routes>
 
-      {openAccountView === accountView && (
-        <AccountDetailsModal
-          key={accountView}
-          onClose={() => setOpenAccountView(null)}
-        />
-      )}
+      <AccountDetailsModal
+        open={openAccountView === accountView}
+        accountKey={accountView}
+        onClose={() => setOpenAccountView(null)}
+      />
     </div>
   );
 };
 
 export const App: React.FC = () => {
   return (
-    <AppStateProvider>
-      <BrowserRouter>
-        <AppShell />
-      </BrowserRouter>
-    </AppStateProvider>
+    <MotionConfig reducedMotion="user">
+      <AppStateProvider>
+        <BrowserRouter>
+          <AppShell />
+        </BrowserRouter>
+      </AppStateProvider>
+    </MotionConfig>
   );
 };
 
